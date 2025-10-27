@@ -1,0 +1,52 @@
+{% block head %}
+<!DOCTYPE HTML>
+<head>
+    <title>TTC</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta charset="utf-8">
+    <link href="https://fonts.googleapis.com/css2?family=Raleway:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:ital,wght@0,100..900;1,100..900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=more_horiz" />
+
+    <link rel="stylesheet" href="{{url_for('static' , filename='style.css')}}" type="text/css">
+    <link rel="icon" href="./static/Obrazky/table-tennis.png">
+</head>
+{% endblock %}
+<body>
+    <div class="header">
+
+        <ul>
+            <li><a href="{{ url_for('index')}}">Hlavní stránka</a></li>
+            <li><a href="{{ url_for('tymy')}}">Oddíl</a></li>
+            <li><a href="{{ url_for('treninky') }}">Tréninky</a></li>
+            <li><a href="{{url_for('prispevky')}}">Příspěvky</a></li>
+            <li><a href="{{url_for('kontakt')}}">Kontakt</a></li>
+        </ul>
+    </div>
+    <div style="margin-bottom: 7%;" ><p> </p></div>
+
+    {% block content %}
+
+    {% endblock %}
+
+    <div class="footer">
+        <div id="footer-nav">
+        <ul>
+            
+            <li><a href="./static/TTC_stanovy_2015.pdf" target="_blank">Stanovy TTC Brandýs n. L.</a></li>
+            <li><a href="https://www.facebook.com/ttcbrandys/?locale=cs_CZ">Facebook <i class="fa fa-facebook-official" style="font-size:20px;color:rgb(0, 0, 253)"></i></a> </li>
+            <li><a href="https://www.youtube.com/@jnekolova">Youtube <i class="fa fa-youtube-play" style="font-size:20px;color:red"></i></a></li>
+        </ul>
+        </div>
+        <div style="display: block; text-align:center;">
+            Copyright 2025. Developed by Daksys.
+        </div>
+
+
+    </div>
+
+
+</body>

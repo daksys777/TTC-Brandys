@@ -1,0 +1,301 @@
+{% extends "layout.html" %}
+
+{% block content %}
+    
+    <div id="Carousel-container">
+      <div id="Filter-effect"></div>
+        <div id="Carousel-container2">
+        <div id="Carousel">
+          <div class="slide">
+              <div id="slide_1">
+                <div id="Popisek">TTC BRANDÝS N. L.</div>
+                <div id="slide_1_1">
+                  <img src="../static/Obrazky/Logo.png" id="logo">
+                </div>
+              </div>
+          </div>
+          <div class="slide"><img src="../static/Obrazky/rakety.png" id="pexels-1">
+              <div id="Popisek2">
+                <div id="Popisek2_1">
+                    <div id="Popisek2_2">
+                    <p>Podívejte se na náš rozpis tréninků.</p>
+                      <div id="Popisek2_3"><a href="{{url_for('treninky')}}"><button>Rozpis tréninků</button></a></div>
+                  </div>
+                </div>
+              </div>
+              
+            </div>
+              
+                <div class="slide">
+                    
+                      <img src="../static/Obrazky/Rakety.jpg" id="pexels-2">
+                      <div id="Popisek3">
+
+                        <div id="Popisek3_1">
+                          <p>Představujeme vám naše týmy</p>
+                            <div id="Popisek3_2">
+                              <a href="{{url_for('tymy')}}"><button>Týmy</button></a>
+                            </div>
+                        </div>
+                      </div>
+                </div>
+              
+        </div>
+        </div>
+    <button class="btn prev" onclick="moveSlide(-1)">&#10094;</button>
+    <button class="btn next" onclick="moveSlide(1)">&#10095;</button>
+    </div>
+
+    <div class = "section2"> 
+    <div class="vysledky">
+      <div>
+          <h1>Výsledky zápasů pro sezónu 2025/2026</h1>
+          
+      </div>
+      
+
+          
+      <div class="tym_vysledky">
+        <div class="toggle_down">
+          <h3 >TTC Brandýs n.L. Ženy</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px" fill="#e3e3e3"><path d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"/></svg>
+        </div>
+        <div class="table-wrapper">
+          <table class="sports-table">
+          {% for  nazev_domaci,nazev_hoste,vysledek,datumy,body_domacich,body_hostu in data_zeny %}
+            
+              <tr class="zapas">
+                <td><p>{{datumy}}</p></td>
+                <td><p>{{nazev_domaci}}</p></td>
+                <td><p>{{nazev_hoste}}</p></td>
+                <td><p>{{vysledek}}</p></td>
+                
+              </tr>
+              
+              <tr class="body">
+                <td></td>
+                <td><p>{{body_domacich}}</p></td>
+                <td><p>{{body_hostu}}</p></td>
+                <td></td>
+              </tr>
+             
+          {% endfor %}
+          </table>
+          </div>
+      </div>
+
+      
+      <div class="tym_vysledky">
+        <div class="toggle_down">
+          <h3 >TTC Brandýs n.L. A</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px" fill="#e3e3e3"><path d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"/></svg>
+        </div>
+        <div class="table-wrapper">
+          <table class="sports-table">
+          {% for  nazev_domaci,nazev_hoste,vysledek,datumy,body_domacich,body_hostu in dataA %}
+            
+              <tr class="zapas">
+                <td><p>{{datumy}}</p></td>
+                <td><p>{{nazev_domaci}}</p></td>
+                <td><p>{{nazev_hoste}}</p></td>
+                <td><p>{{vysledek}}</p></td>
+                
+              </tr>
+              
+              <tr class="body">
+                <td></td>
+                <td><p>{{body_domacich}}</p></td>
+                <td><p>{{body_hostu}}</p></td>
+                <td></td>
+              </tr>
+             
+          {% endfor %}
+          </table>
+          </div>
+      </div>
+    
+
+
+      <div class="tym_vysledky">
+        <div class="toggle_down">
+          <h3 >TTC Brandýs n.L. B</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px" fill="#e3e3e3"><path d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"/></svg>
+        </div>
+        <div class="table-wrapper">
+          <table class="sports-table">
+          {% for  nazev_domaci,nazev_hoste,vysledek,datumy,body_domacich,body_hostu in dataB %}
+            
+              <tr class="zapas">
+                <td><p>{{datumy}}</p></td>
+                <td><p>{{nazev_domaci}}</p></td>
+                <td><p>{{nazev_hoste}}</p></td>
+                <td><p>{{vysledek}}</p></td>
+                
+              </tr>
+              
+              <tr class="body">
+                <td></td>
+                <td><p>{{body_domacich}}</p></td>
+                <td><p>{{body_hostu}}</p></td>
+                <td></td>
+              </tr>
+             
+          {% endfor %}
+          </table>
+          </div>
+      </div>
+    
+
+      <div class="tym_vysledky">
+        <div class="toggle_down">
+          <h3 >TTC Brandýs n.L. C</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px" fill="#e3e3e3"><path d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"/></svg>
+        </div>
+        <div class="table-wrapper">
+          <table class="sports-table">
+          {% for  nazev_domaci,nazev_hoste,vysledek,datumy,body_domacich,body_hostu in dataC %}
+            
+              <tr class="zapas">
+                <td><p>{{datumy}}</p></td>
+                <td><p>{{nazev_domaci}}</p></td>
+                <td><p>{{nazev_hoste}}</p></td>
+                <td><p>{{vysledek}}</p></td>
+                
+              </tr>
+              
+              <tr class="body">
+                <td></td>
+                <td><p>{{body_domacich}}</p></td>
+                <td><p>{{body_hostu}}</p></td>
+                <td></td>
+              </tr>
+             
+          {% endfor %}
+          </table>
+          </div>
+      </div>
+    
+      
+      <div class="tym_vysledky">
+        <div class="toggle_down">
+          <h3 >TTC Brandýs n.L. D</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px" fill="#e3e3e3"><path d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"/></svg>
+        </div>
+        <div class="table-wrapper">
+          <table class="sports-table">
+          {% for  nazev_domaci,nazev_hoste,vysledek,datumy,body_domacich,body_hostu in dataD %}
+            
+              <tr class="zapas">
+                <td><p>{{datumy}}</p></td>
+                <td><p>{{nazev_domaci}}</p></td>
+                <td><p>{{nazev_hoste}}</p></td>
+                <td><p>{{vysledek}}</p></td>
+                
+              </tr>
+              
+              <tr class="body">
+                <td></td>
+                <td><p>{{body_domacich}}</p></td>
+                <td><p>{{body_hostu}}</p></td>
+                <td></td>
+              </tr>
+             
+          {% endfor %}
+          </table>
+          </div>
+      </div>
+
+      <div class="tym_vysledky">
+        <div class="toggle_down">
+          <h3 >TTC Brandýs n.L. E</h3>
+          <svg xmlns="http://www.w3.org/2000/svg" height="35px" viewBox="0 -960 960 960" width="35px" fill="#e3e3e3"><path d="M240-400q-33 0-56.5-23.5T160-480q0-33 23.5-56.5T240-560q33 0 56.5 23.5T320-480q0 33-23.5 56.5T240-400Zm240 0q-33 0-56.5-23.5T400-480q0-33 23.5-56.5T480-560q33 0 56.5 23.5T560-480q0 33-23.5 56.5T480-400Zm240 0q-33 0-56.5-23.5T640-480q0-33 23.5-56.5T720-560q33 0 56.5 23.5T800-480q0 33-23.5 56.5T720-400Z"/></svg>
+        </div>
+        <div class="table-wrapper">
+          <table class="sports-table">
+          {% for  nazev_domaci,nazev_hoste,vysledek,datumy,body_domacich,body_hostu in dataE %}
+            
+              <tr class="zapas">
+                <td><p>{{datumy}}</p></td>
+                <td><p>{{nazev_domaci}}</p></td>
+                <td><p>{{nazev_hoste}}</p></td>
+                <td><p>{{vysledek}}</p></td>
+                
+              </tr>
+              
+              <tr class="body">
+                <td></td>
+                <td><p>{{body_domacich}}</p></td>
+                <td><p>{{body_hostu}}</p></td>
+                <td></td>
+              </tr>
+             
+          {% endfor %}
+          </table>
+          </div>
+      </div>
+    
+    
+    
+    </div>
+
+    </div>
+  </div>
+
+    </div>
+  <script>
+    let index = 0;
+    const carousel = document.getElementById("Carousel");
+    const text_slide = document.getElementById("Popisek");
+    const text_slide2 = document.getElementById("Popisek2");
+    const text_slide3 = document.getElementById("Popisek3")
+
+    const slides = carousel.children;
+    const total = slides.length;
+    
+
+    function moveSlide(direction) {
+      index += direction;
+      if (index < 0) index = total - 1;
+      if (index >= total) index = 0;
+      carousel.style.transform = `translateX(-${index * 100}%)`;
+      text_slide.style.transform = `translatex(-${index * 100}%)`;
+      text_slide2.style.display = "inline";
+      text_slide2.style.transform = `translatex(-${index * 100}%)`;
+      text_slide3.style.display = "flex";
+      ;
+    }
+      const parents = document.querySelectorAll(".toggle_down");
+      console.log(parents)
+      for (let i = 0; i < parents.length; i++) {
+        parents[i].addEventListener("click", toggle_down);
+      }
+
+      function toggle_down(event) {
+        const parent = event.currentTarget.parentElement;
+        const child = parent.querySelector(".table-wrapper")
+        child.classList.toggle("active");
+        console.log("toggle")
+ 
+      }
+      console.log("move Slide was clicked")
+
+      const zapas = document.querySelectorAll(".zapas")
+      console.log(zapas)
+      for(let k=0;k<zapas.length;k++){
+        zapas[k].addEventListener("click",toggle_down_body);
+      }
+    
+      function toggle_down_body(event){
+          const body = event.currentTarget.nextElementSibling;
+          console.log(body)
+          
+          body.classList.toggle("active");
+
+      }
+
+      
+
+  </script>
+
+
+{% endblock %}

@@ -1,0 +1,57 @@
+{% extends "layout.html" %}
+
+{% block content %}
+<h1>Organizační struktura oddílu TTC Brandýs nad Labem</h1>
+
+  <div id="prispevky-list">
+  <div id="struktura_oddilu">
+  <table>
+    <caption style="font-weight: bold; margin-bottom: 1%; border-bottom: 0px; font-size: large;">Výbor oddílu</caption>
+
+    <tr><th>Funkce</th><th>Jméno</th><th>Mobil</th></tr>
+    <tr><td>Předseda</td><td>Ing. Tomáš Nekola</td><td>607 804 560</td></tr>
+    <tr><td>Místopředseda</td><td>Radek Vošahlík</td><td>739 323 886</td></tr>
+    <tr><td>Hospodář</td><td>Luboš Műhlfeit</td><td>602 601 827</td></tr>
+  </table>
+
+  <table>
+    <caption style="font-weight: bold; margin-bottom: 1%;">Trenéři v oddíle</caption>
+    <tr><th>Jméno</th><th>Licence</th></tr>
+    <tr><td>Pavel Papírmík</td><td>B</td></tr>
+    <tr><td>Nekola Tomáš</td><td>C</td></tr>
+    <tr><td>Pokorná Bára</td><td>C</td></tr>
+    <tr><td>Zatřepálek Petr</td><td>D</td></tr>
+  </table>
+
+
+  <table>
+    <caption style="font-weight: bold; margin-bottom: 1%;">Rozhodčí v oddíle</caption>
+    <tr><th>Jméno</th><th>Licence</th></tr>
+    <tr><td>Nekola Tomáš</td><td>B,C</td></tr>
+    <tr><td>Zatřepálková Lenka</td><td>B,C</td></tr>
+    <tr><td>Ivan Milan</td><td>C</td></tr>
+    <tr><td>Semián Richard</td><td>C</td></tr>
+    <tr><td>Tomsová Kateřina</td><td>C</td></tr>
+    <tr><td>Svoboda Milan</td><td>C</td></tr>
+  </table>
+  </div>
+
+</div>
+<h1 style="text-align: center;">Soupiska hráčů</h1>
+{% for team_name, players in tymy.items() %}
+
+<section class="team">
+    <h2>{{team_name}}</h2> 
+    <div class="players-grid">
+        {% for player in players %}
+      <div class="player-card">
+         <h3>{{ player.name }}</h3>
+         <p>{{ player.birth_year }}</p>
+      </div>
+      {% endfor %}
+
+    </div>
+</section>
+{% endfor %}
+
+{% endblock %}
